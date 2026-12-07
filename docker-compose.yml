@@ -1,0 +1,22 @@
+services:
+  forecast-ml:
+    build:
+      context: ./new-energy-twin-backend
+      dockerfile: Dockerfile
+    env_file:
+      - ./new-energy-twin-backend/.env
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  telemetry-node:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - ./new-energy-twin-backend:/app
+    command: sh -c "npm ci --omit=dev && node server.js"
+    env_file:
+      - ./new-energy-twin-backend/.env
+    ports:
+      - "4000:4000"
+    restart: unless-stopped
