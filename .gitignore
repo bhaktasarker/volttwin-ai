@@ -1,0 +1,24 @@
+# Dependencies & virtual environments
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Build & deployment outputs
+.next/
+out/
+.vercel/
+
+# Secrets & local environment files
+env
+.env
+.env.*
+!.env.example
+
+# Large ML model artifacts (exceeds GitHub 100MB limit; retrain via train_model.py)
+*.pkl
+
+# IDE & OS files
+.vscode/
+.DS_Store
+*.log
